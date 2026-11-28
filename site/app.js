@@ -1,7 +1,17 @@
 (function () {
   'use strict';
 
-  var data = window.GALLERY || { shop: {}, categories: [] };
+  // نجيب قائمة الصور دائماً جديدة (بدون كاش) حتى الصور المرفوعة تطلع فوراً
+  fetch('data.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(start)
+    .catch(function () {
+      document.getElementById('gallery').innerHTML =
+        '<div class="empty"><strong>ما تحمّل المعرض</strong>تأكد من الإنترنت وحدّث الصفحة</div>';
+    });
+
+  function start(data) {
+  data = data || { shop: {}, categories: [] };
   var shop = data.shop || {};
   var cats = data.categories || [];
   var $ = function (id) { return document.getElementById(id); };
@@ -175,4 +185,5 @@
     cats.filter(function (c) { return c.items.length; })[0] || cats[0];
   if (start) show(start.id, false);
   else gallery.innerHTML = '<div class="empty"><strong>المعرض فارغ</strong>شغّل الأمر npm run build</div>';
+  }
 })();

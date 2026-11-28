@@ -159,3 +159,4 @@ vite.config.ts.timestamp-*
 # ملفات المعرض المولّدة (تتولّد بأمر npm run build وعلى GitHub تلقائياً)
 site/gallery/
 site/data.js
+site/data.json

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// يضغط الصور من مجلد images/ ويسوي المصغّرات ويحدّث المعرض (site/data.js)
+// يضغط الصور من مجلد images/ ويسوي المصغّرات ويحدّث المعرض (site/data.json)
 // التشغيل:  npm run build
 
 const fs = require('fs');
@@ -131,10 +131,10 @@ async function main() {
     categories,
     builtAt: new Date().toISOString(),
   };
-  fs.writeFileSync(
-    path.join(SITE_DIR, 'data.js'),
-    '// ملف يتولّد تلقائياً بأمر npm run build — لا تعدّله يدوياً\nwindow.GALLERY = ' + JSON.stringify(data) + ';\n'
-  );
+  // data.json يتحمّل دائماً جديد من الموقع (بدون كاش)، فالصور الجديدة تطلع فوراً
+  fs.writeFileSync(path.join(SITE_DIR, 'data.json'), JSON.stringify(data));
+  const oldJs = path.join(SITE_DIR, 'data.js');
+  if (fs.existsSync(oldJs)) fs.rmSync(oldJs);
 
   console.log('\n');
   for (const c of categories) console.log(`  ${c.label}: ${c.items.length} صورة`);
