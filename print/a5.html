@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>معمل حطين — ملصق الباركود A5</title>
+<style>
+  @font-face { font-family: Cairo; font-weight: 400; src: url(../site/fonts/cairo-arabic-400-normal.woff2) format("woff2"); unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: Cairo; font-weight: 800; src: url(../site/fonts/cairo-arabic-800-normal.woff2) format("woff2"); unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: Cairo; font-weight: 400; src: url(../site/fonts/cairo-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: Cairo; font-weight: 800; src: url(../site/fonts/cairo-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+  @page { size: A5 portrait; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #e9e5df; }
+  body { font-family: Cairo, Tahoma, sans-serif; color: #16130f; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page {
+    width: 148mm; height: 210mm;
+    margin: 10mm auto;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 12mm 12mm 10mm;
+    box-shadow: 0 4px 30px rgba(0,0,0,.15);
+  }
+  .band { position: absolute; inset: 0 0 auto 0; height: 7mm; background: #f2a33a; }
+  .brand { display: flex; align-items: center; gap: 4mm; margin-top: 4mm; }
+  .mark { width: 15mm; height: 15mm; border-radius: 3.5mm; background: #16130f; color: #f2a33a; display: grid; place-items: center; font-weight: 800; font-size: 10mm; line-height: 1; }
+  h1 { margin: 0; font-size: 13mm; font-weight: 800; line-height: 1.1; }
+  .tag { margin: 2mm 0 0; font-size: 5mm; color: #5d554a; letter-spacing: .3mm; }
+  .qr-wrap { margin-top: 7mm; padding: 3mm; border: 1.2mm solid #16130f; border-radius: 6mm; }
+  .qr { display: block; width: 92mm; height: 92mm; }
+  .cta { margin: 7mm 0 0; font-size: 9mm; font-weight: 800; text-align: center; line-height: 1.25; }
+  .cta span { background: linear-gradient(transparent 50%, #f6c27a 50%, #f6c27a 88%, transparent 88%); padding: 0 1.5mm; }
+  .foot { margin-top: auto; width: 100%; display: flex; justify-content: center; gap: 6mm; font-size: 5mm; border-top: .4mm solid #ddd6cc; padding-top: 4mm; }
+  .foot b { direction: ltr; unicode-bidi: isolate; font-weight: 800; }
+  @media print {
+    html, body { background: #fff; }
+    .page { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="band"></div>
+    <div class="brand">
+      <div class="mark">ح</div>
+      <h1>معمل حطين</h1>
+    </div>
+    <p class="tag">حدادة • بلاستيك • تصاميم</p>
+    <div class="qr-wrap"><svg class="qr" role="img" aria-label="باركود الموقع" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 49" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h49v49H0z"/><path stroke="#000000" d="M4 4.5h7m1 0h2m1 0h1m4 0h2m1 0h2m4 0h1m2 0h1m1 0h2m2 0h7M4 5.5h1m5 0h1m1 0h1m3 0h2m5 0h1m1 0h1m1 0h5m2 0h1m1 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m2 0h1m2 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m2 0h1m4 0h1m1 0h1m1 0h7m1 0h2m2 0h2m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m3 0h4m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h2m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m4 0h2m8 0h1m1 0h1m1 0h1m1 0h2m3 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h2m2 0h2m1 0h2m2 0h1m1 0h2m1 0h3M6 12.5h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m2 0h3m2 0h1m1 0h1m1 0h1m1 0h3m2 0h3M4 13.5h1m3 0h1m5 0h1m1 0h1m4 0h3m1 0h2m2 0h2m1 0h9m1 0h3M6 14.5h5m2 0h1m3 0h3m2 0h3m4 0h1m1 0h2m1 0h1m1 0h2m1 0h2M4 15.5h1m1 0h1m1 0h2m3 0h1m1 0h3m1 0h1m3 0h1m6 0h2m3 0h2m2 0h3M4 16.5h1m2 0h1m2 0h2m3 0h1m1 0h2m1 0h4m3 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2M5 17.5h1m2 0h1m2 0h3m1 0h2m1 0h2m3 0h1m2 0h2m1 0h3m1 0h1m2 0h1m3 0h1m2 0h2M4 18.5h1m2 0h5m1 0h2m1 0h2m3 0h4m3 0h2m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1M5 19.5h5m1 0h3m1 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h2m3 0h2m1 0h2m1 0h1m2 0h1M5 20.5h3m1 0h2m1 0h3m1 0h2m5 0h1m1 0h1m4 0h4m1 0h1m1 0h1m1 0h1m1 0h2M5 21.5h3m5 0h1m3 0h2m2 0h3m1 0h2m2 0h1m2 0h5m1 0h3m1 0h3M4 22.5h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h3m2 0h2m3 0h1m1 0h2m1 0h1m2 0h2m2 0h2M6 23.5h3m2 0h1m5 0h2m2 0h2m2 0h2m3 0h5m2 0h1m2 0h2m1 0h2M4 24.5h1m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m1 0h4m2 0h2m1 0h1m1 0h2m2 0h1m1 0h1m2 0h4M5 25.5h2m2 0h1m2 0h1m1 0h3m2 0h1m2 0h2m1 0h1m1 0h3m2 0h8m1 0h4M7 26.5h2m1 0h1m1 0h2m1 0h2m1 0h4m2 0h1m1 0h1m1 0h5m1 0h1m1 0h2m4 0h1M4 27.5h1m1 0h3m3 0h3m1 0h3m2 0h1m1 0h2m2 0h1m1 0h3m2 0h2m1 0h3m4 0h1M6 28.5h2m2 0h1m2 0h3m2 0h2m2 0h1m2 0h3m2 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1M5 29.5h2m2 0h1m2 0h2m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h5m1 0h2M5 30.5h2m2 0h3m1 0h1m2 0h1m4 0h3m1 0h3m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1M5 31.5h1m1 0h2m2 0h3m1 0h3m1 0h2m6 0h3m1 0h2m1 0h5m2 0h1M6 32.5h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h3m1 0h1m6 0h1m2 0h4m1 0h1m2 0h2M4 33.5h1m2 0h1m3 0h2m4 0h1m1 0h3m1 0h1m2 0h2m2 0h5m2 0h1m1 0h2m2 0h2M4 34.5h1m1 0h2m2 0h1m2 0h7m1 0h1m2 0h1m3 0h1m1 0h1m3 0h1m1 0h4m2 0h1M4 35.5h1m3 0h1m5 0h2m1 0h2m2 0h1m1 0h4m2 0h2m1 0h1m1 0h1m2 0h3m1 0h1m1 0h2M4 36.5h1m2 0h2m1 0h2m3 0h3m2 0h3m2 0h3m1 0h2m1 0h2m2 0h5m1 0h1m1 0h1M12 37.5h2m2 0h5m1 0h3m4 0h1m2 0h1m3 0h1m3 0h2m1 0h2M4 38.5h7m2 0h2m3 0h2m4 0h4m1 0h4m1 0h3m1 0h1m1 0h1M4 39.5h1m5 0h1m2 0h4m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m2 0h2m3 0h2m1 0h1M4 40.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m5 0h1m1 0h1m2 0h1m1 0h5m1 0h1M4 41.5h1m1 0h3m1 0h1m1 0h1m4 0h1m3 0h2m1 0h2m6 0h1m3 0h2m1 0h1m1 0h4M4 42.5h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m2 0h1m2 0h1m5 0h2m1 0h10M4 43.5h1m5 0h1m2 0h1m4 0h1m3 0h1m2 0h2m4 0h2m2 0h2m1 0h1m1 0h1m2 0h1M4 44.5h7m5 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m2 0h1m1 0h1m3 0h2"/></svg>
+</div>
+    <p class="cta"><span>امسح الباركود وشوف شغلنا</span></p>
+    <div class="foot">
+      <div>اتصال / واتساب: <b>0788 050 0061</b></div>
+    </div>
+  </div>
+</body>
+</html>

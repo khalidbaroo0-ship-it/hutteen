@@ -1,0 +1,14 @@
+{
+  "name": "معمل حطين",
+  "tagline": "حدادة • بلاستيك • تصاميم",
+  "phone": "07880500061",
+  "whatsapp": "9647880500061",
+  "whatsappMessage": "هلا معمل حطين، شفت شغلكم بالمعرض وأريد أستفسر",
+  "mapUrl": "",
+  "siteUrl": "https://khalidbaroo0-ship-it.github.io/hutteen/",
+  "categories": [
+    { "id": "hidada", "folder": "حدادة", "label": "حدادة" },
+    { "id": "plastic", "folder": "بلاستيك", "label": "بلاستيك" },
+    { "id": "designs", "folder": "تصاميم", "label": "تصاميم" }
+  ]
+}

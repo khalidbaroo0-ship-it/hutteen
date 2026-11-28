@@ -1,0 +1,16 @@
+{
+  "name": "hatteen-gallery",
+  "version": "1.0.0",
+  "description": "معرض صور معمل حطين",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "update": "node scripts/update.js",
+    "preview": "node scripts/preview.js",
+    "qr": "node scripts/qr.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "sharp": "^0.33.5"
+  },
+  "private": true
+}
