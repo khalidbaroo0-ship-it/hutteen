@@ -1,0 +1,58 @@
+{
+  "scenes": {
+    "S01Land": 143,
+    "S02Build": 214,
+    "S03Problem": 121,
+    "S04Chaos": 187,
+    "S05Solution": 120,
+    "S06Process": 229,
+    "S07Products": 424,
+    "S08Map": 181,
+    "S09Call": 224,
+    "S10Outro": 102
+  },
+  "s02Stages": [
+    4,
+    44,
+    80,
+    124,
+    160
+  ],
+  "s04Freeze": 173,
+  "s05Land": 62,
+  "s06Steps": [
+    8,
+    106,
+    162,
+    189
+  ],
+  "s07": {
+    "beats": {
+      "intDoors": 6,
+      "ironDoor": 43,
+      "windows": 117,
+      "pvcDoor": 163,
+      "gate": 218,
+      "wallFence": 296,
+      "stairRail": 331
+    },
+    "photos": {
+      "ironDoor": 61,
+      "windows": 137,
+      "pvcDoor": 192,
+      "gate": 240
+    },
+    "finale": 368
+  },
+  "s08": {
+    "main": 8,
+    "sinuni": 55,
+    "pin": 79
+  },
+  "s09Groups": [
+    44,
+    105,
+    152
+  ],
+  "audio": "audio/final_mix.wav"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "hutteen-ad",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "preview": "remotion render HutteenAd9x16 out/preview_540x960_silent.mp4 --scale=0.5 --muted",
+    "render": "remotion render HutteenAd9x16 out/hutteen_ad_9x16.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=192k"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "@remotion/three": "^4.0.548",
+    "@types/three": "^0.187.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}
