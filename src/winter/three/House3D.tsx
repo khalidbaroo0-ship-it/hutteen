@@ -5,6 +5,7 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {HeroWindow, ringGeo, WIN} from './HeroWindow';
 import {brick, MAT, plaster, plasterBand} from './materials';
+import {Curtain} from './Room3D';
 
 export const HOUSE = {W: 7.6, D: 8, GF: 3.3, SLAB: 0.32, FF: 3.1, PARAPET: 0.75, WALL: 0.24};
 const SILL = 0.95;
@@ -14,6 +15,34 @@ export const OPENINGS = {
   door: {x: 1.75, y: 1.15, w: 1.05, h: 2.3},
   ffWindow: {x: -1.7, y: HOUSE.GF + HOUSE.SLAB + SILL + WIN.H / 2 - 0.1, w: WIN.W, h: WIN.H},
   ffWindow2: {x: 1.75, y: HOUSE.GF + HOUSE.SLAB + SILL + WIN.H / 2 - 0.1, w: WIN.W, h: WIN.H},
+};
+
+// what you see through a window at night: a lit room — bright ceiling-lamp pool, darker floor & corners,
+// a door frame and a picture on the far wall (soft, out of focus)
+let _room: THREE.CanvasTexture | null = null;
+const interiorTex = () => {
+  if (_room) return _room;
+  const cv = document.createElement('canvas');
+  cv.width = 256;
+  cv.height = 256;
+  const c = cv.getContext('2d')!;
+  const g = c.createRadialGradient(150, 70, 10, 150, 90, 220);
+  g.addColorStop(0, '#ffffff');
+  g.addColorStop(0.35, '#bdbdbd');
+  g.addColorStop(1, '#2c2c2c');
+  c.fillStyle = g;
+  c.fillRect(0, 0, 256, 256);
+  c.fillStyle = 'rgba(0,0,0,0.45)';
+  c.fillRect(0, 175, 256, 81); // floor
+  c.fillStyle = 'rgba(0,0,0,0.35)';
+  c.fillRect(30, 60, 46, 115); // door opening
+  c.fillStyle = 'rgba(0,0,0,0.25)';
+  c.fillRect(170, 95, 50, 34); // picture
+  c.filter = 'blur(6px)';
+  c.drawImage(cv, 0, 0);
+  _room = new THREE.CanvasTexture(cv);
+  _room.colorSpace = THREE.SRGBColorSpace;
+  return _room;
 };
 
 // a wall panel (in XY, thickness toward -z) with rectangular holes
@@ -120,7 +149,8 @@ export const House3D: React.FC<HouseProps> = ({variant, frame, shake = 0, interi
   }, [W, GF, FF, WALL, SLAB]);
   const pl = plaster();
   const warm = variant === 'new';
-  const glowCol = warm ? new THREE.Color('#ffb062').multiplyScalar(2.2 * interior) : new THREE.Color('#1a2433').multiplyScalar(0.6 * interior);
+  const glowCol = warm ? new THREE.Color('#ffb062').multiplyScalar(1.5 * interior) : new THREE.Color('#5a7aa8').multiplyScalar(0.55 * interior);
+  const roomTex = interiorTex();
   const windows = [OPENINGS.gfWindow, OPENINGS.ffWindow, OPENINGS.ffWindow2];
   return (
     <group>
@@ -171,15 +201,22 @@ export const House3D: React.FC<HouseProps> = ({variant, frame, shake = 0, interi
           {/* the room behind: warm lived-in glow vs cold dark */}
           <mesh position={[0, 0, -1.6]}>
             <planeGeometry args={[o.w * 2.2, o.h * 1.6]} />
-            <meshBasicMaterial color={glowCol} toneMapped />
+            <meshBasicMaterial color={glowCol} map={roomTex} toneMapped />
           </mesh>
           {/* soft curtain silhouettes at the edges of the lit room */}
-          {[-1, 1].map((s) => (
-            <mesh key={s} position={[s * (o.w / 2 - 0.12), 0, -0.6]}>
-              <planeGeometry args={[0.36, o.h + 0.1]} />
-              <meshBasicMaterial color={warm ? '#5a2f17' : '#0b0f15'} />
-            </mesh>
-          ))}
+          {[-1, 1].map((s) =>
+            warm ? (
+              <mesh key={s} position={[s * (o.w / 2 - 0.12), 0, -0.6]}>
+                <planeGeometry args={[0.36, o.h + 0.1]} />
+                <meshBasicMaterial color="#5a2f17" />
+              </mesh>
+            ) : (
+              // the old house: curtains thrown about by the wind coming through the casements
+              <group key={s} position={[s * (o.w / 2 - 0.2), 0.05, -0.45]} rotation={[0, Math.PI, 0]}>
+                <Curtain w={0.6} h={o.h + 0.1} frame={frame + i * 11} wind={1.5 * Math.min(1.5, shake)} color="#3a4350" side={(-s) as -1 | 1} />
+              </group>
+            ),
+          )}
         </group>
       ))}
       <group position={[OPENINGS.door.x, OPENINGS.door.y, -0.1]}>

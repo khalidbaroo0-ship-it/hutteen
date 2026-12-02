@@ -7,6 +7,7 @@ import {HeroWindow, ringGeo, WIN} from './HeroWindow';
 import {OldWindow} from './House3D';
 import {MAT, plaster, rng} from './materials';
 import {Rain} from './Weather';
+import {FogVolume} from './Atmos';
 
 export const ROOM = {W: 5.2, D: 5.6, H: 3.0, SILL: 0.85};
 export const WIN_Y = ROOM.SILL + WIN.H / 2;
@@ -286,6 +287,22 @@ export const Room3D: React.FC<RoomProps> = ({variant, frame, flash = 0, windowNo
         <planeGeometry args={[W, D]} />
         <meshPhysicalMaterial map={tex.tiles} roughness={warm ? 0.35 : 0.2} clearcoat={0.4} />
       </mesh>
+      {/* far wall (behind the family) with a doorway glow + framed picture */}
+      <mesh position={[0, H / 2, D]} rotation={[0, Math.PI, 0]} material={wallMat} receiveShadow>
+        <planeGeometry args={[W, H]} />
+      </mesh>
+      <mesh position={[-1.4, 1.05, D - 0.01]} rotation={[0, Math.PI, 0]}>
+        <planeGeometry args={[0.95, 2.1]} />
+        <meshStandardMaterial color={warm ? '#3a2416' : '#141a22'} roughness={0.9} />
+      </mesh>
+      <mesh position={[0.9, 1.75, D - 0.02]} rotation={[0, Math.PI, 0]}>
+        <boxGeometry args={[0.9, 0.62, 0.03]} />
+        <meshStandardMaterial color="#5b3a22" roughness={0.6} />
+      </mesh>
+      <mesh position={[0.9, 1.75, D - 0.04]} rotation={[0, Math.PI, 0]}>
+        <planeGeometry args={[0.78, 0.5]} />
+        <meshStandardMaterial color={warm ? '#8a6a48' : '#3d4552'} roughness={0.8} />
+      </mesh>
       {/* skirting tiles (like the photos) */}
       <mesh position={[0, 0.06, 0.005]}>
         <boxGeometry args={[W, 0.12, 0.012]} />
@@ -297,7 +314,7 @@ export const Room3D: React.FC<RoomProps> = ({variant, frame, flash = 0, windowNo
         <boxGeometry args={[WIN.W + 0.3, 0.04, 0.14]} />
         <meshStandardMaterial color="#cfc9bf" roughness={0.3} />
       </mesh>
-      <group position={[0, WIN_Y, -0.12]}>{windowNode ?? (warm ? <HeroWindow /> : <OldWindow shake={1} frame={frame} open={0.05} />)}</group>
+      <group position={[0, WIN_Y, -0.12]}>{windowNode ?? (warm ? <HeroWindow /> : <OldWindow shake={2.2} frame={frame} open={0.12 + 0.06 * Math.sin(frame * 0.37)} />)}</group>
       {/* curtain rail + curtains */}
       <mesh position={[0, ROOM.SILL + WIN.H + 0.22, 0.14]} rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.015, 0.015, WIN.W + 1.2, 12]} />
@@ -305,7 +322,7 @@ export const Room3D: React.FC<RoomProps> = ({variant, frame, flash = 0, windowNo
       </mesh>
       {[-1, 1].map((sd) => (
         <group key={sd} position={[sd * (WIN.W / 2 + 0.38), ROOM.SILL + WIN.H / 2 - 0.12, 0.18]}>
-          <Curtain w={0.8} h={WIN.H + 0.65} frame={frame} wind={warm ? 0 : 1} color={warm ? '#8c3b22' : '#5c6470'} side={sd as -1 | 1} />
+          <Curtain w={0.8} h={WIN.H + 0.65} frame={frame} wind={warm ? 0 : 1.7} color={warm ? '#8c3b22' : '#5c6470'} side={sd as -1 | 1} />
         </group>
       ))}
       {/* family around the heater */}
@@ -326,7 +343,16 @@ export const Room3D: React.FC<RoomProps> = ({variant, frame, flash = 0, windowNo
       <Figure pos={[warm ? 1.0 : 0.75, 0.1, HEATER_Z + 1.0]} rotY={Math.PI + 0.5} frame={frame} seed={3} huddle={warm ? 0 : 1} />
       <Figure pos={[warm ? 0.5 : 0.35, 0.1, HEATER_Z - 0.75]} rotY={-0.4} s={0.68} frame={frame} seed={2} huddle={warm ? 0 : 1} />
       <TeaTray pos={[-0.15, 0.02, HEATER_Z + 0.65]} warm={warm} />
-      {!warm ? <Leak frame={frame} x={0.1} /> : null}
+      {!warm ? (
+        <>
+          <Leak frame={frame} x={0.1} />
+          {/* rain blown in through the rattling casements + cold mist creeping across the floor */}
+          <Rain frame={frame} count={900} center={[0, WIN_Y, 0.55]} size={[1.3, WIN.H, 1.1]} opacity={0.2} wind={-0.35} len={0.22} speed={0.45} seed={31} color="#cfdcf0" />
+          <FogVolume frame={frame} center={[0, 0.45, 1.6]} size={[5, 1.1, 2.6]} color="#7d93b5" opacity={0.16} layers={5} seed={4} />
+        </>
+      ) : (
+        <FogVolume frame={frame} center={[0, 1.6, 2.2]} size={[5, 2.6, 3]} color="#ffb070" opacity={0.045} layers={4} seed={8} additive />
+      )}
       {/* warm floor lamp in the corner (on in the warm house) */}
       {warm ? (
         <group position={[W / 2 - 0.45, 0, 0.6]}>

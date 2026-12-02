@@ -4,3 +4,7 @@ out/stills/
 out/mix_pre.wav
 out/preview_540x960_silent.mp4
 .DS_Store
+out/wst/
+out/winter_mix_pre.wav
+out/*.mp4
+out/winter_render.log

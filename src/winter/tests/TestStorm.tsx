@@ -10,7 +10,7 @@ import {Bolt, PowerLine, Rain, StormSky, Tree} from '../three/Weather';
 export const HOUSE_X = HOUSE.W / 2 + 1.3; // two identical houses either side of x = 0
 const LAMP: [number, number, number] = [-12.6, 6.4, 6.0];
 
-const WetGround: React.FC = () => {
+export const WetGround: React.FC = () => {
   const mat = useMemo(() => {
     const cv = document.createElement('canvas');
     cv.width = cv.height = 512;
@@ -62,7 +62,7 @@ const WetGround: React.FC = () => {
   );
 };
 
-const Lamp: React.FC = () => (
+export const Lamp: React.FC = () => (
   <>
     <mesh position={LAMP}>
       <boxGeometry args={[0.55, 0.08, 0.22]} />
@@ -79,13 +79,13 @@ const Lamp: React.FC = () => (
   </>
 );
 
-const Street: React.FC<{frame: number}> = ({frame}) => (
+const Street: React.FC<{frame: number; shake?: number; oldNode?: React.ReactNode; newNode?: React.ReactNode; newInterior?: number}> = ({frame, shake = 1, oldNode, newNode, newInterior = 1}) => (
   <>
     <group position={[-HOUSE_X, 0, 0]}>
-      <House3D variant="old" frame={frame} shake={1} interior={0.6} />
+      <House3D variant="old" frame={frame} shake={shake} interior={0.6} windowNode={oldNode} />
     </group>
     <group position={[HOUSE_X, 0, 0]}>
-      <House3D variant="new" frame={frame} interior={1} />
+      <House3D variant="new" frame={frame} interior={newInterior} windowNode={newNode} />
     </group>
     <Tree pos={[-HOUSE_X * 2 - 1.4, 0, 3]} h={6} frame={frame} wind={2.2} seed={3} />
     <Tree pos={[HOUSE_X * 2 + 1.6, 0, 2]} h={5.5} frame={frame} wind={2.2} seed={7} />
@@ -94,7 +94,18 @@ const Street: React.FC<{frame: number}> = ({frame}) => (
   </>
 );
 
-export const StormSet: React.FC<{frame: number; flash: number; rain?: boolean; camPos: [number, number, number]}> = ({frame, flash, rain = true, camPos}) => (
+export const StormSet: React.FC<{
+  frame: number;
+  flash: number;
+  rain?: number;
+  camPos: [number, number, number];
+  shake?: number;
+  oldNode?: React.ReactNode;
+  newNode?: React.ReactNode;
+  newInterior?: number;
+  reflection?: boolean;
+  bolt?: boolean;
+}> = ({frame, flash, rain = 1, camPos, shake = 1, oldNode, newNode, newInterior = 1, reflection = true, bolt = true}) => (
   <>
     <SoftboxEnv kind="storm" intensity={0.35 + flash * 1.5} glass={0.8} />
     <StormSky frame={frame} flash={flash} flashPos={[0.03, 0.5]} />
@@ -104,18 +115,20 @@ export const StormSet: React.FC<{frame: number; flash: number; rain?: boolean; c
     <directionalLight position={[-6, 26, 30]} color="#d4e2ff" intensity={flash * 3.2} />
     {/* LED street lamp: cool white pool on the wet street */}
     <Spot pos={LAMP} at={[LAMP[0] + 0.6, 0, LAMP[2] - 0.6]} intensity={120} angle={0.8} penumbra={0.9} color="#cfe0ff" />
-    <Street frame={frame} />
+    <Street frame={frame} shake={shake} oldNode={oldNode} newNode={newNode} newInterior={newInterior} />
     {/* wet-street reflection: the whole street mirrored under a semi-transparent ground (puddles = clearer) */}
-    <group scale={[1, -1, 1]}>
-      <Street frame={frame} />
-    </group>
+    {reflection ? (
+      <group scale={[1, -1, 1]}>
+        <Street frame={frame} shake={shake} newInterior={newInterior} />
+      </group>
+    ) : null}
     <WetGround />
-    <Bolt from={[-2, 70, -70]} to={[3, 3, -70]} seed={4} intensity={flash} />
-    {rain ? (
+    {bolt ? <Bolt from={[-2, 70, -70]} to={[3, 3, -70]} seed={4} intensity={flash} /> : null}
+    {rain > 0.01 ? (
       <>
         {/* general rain: barely-there grey streaks; dense bright rain only where the lamp catches it */}
-        <Rain frame={frame} count={12000} center={[0, 8, 12]} size={[30, 18, 36]} wind={0.16} opacity={0.09} />
-        <Rain frame={frame} count={2500} center={[LAMP[0] + 0.5, LAMP[1] / 2, LAMP[2] - 0.4]} size={[3.2, LAMP[1], 3.2]} wind={0.16} opacity={0.12} seed={5} color="#dde9ff" />
+        <Rain frame={frame} count={12000} center={[0, 8, 12]} size={[30, 18, 36]} wind={0.16} opacity={0.09 * rain} />
+        <Rain frame={frame} count={2500} center={[LAMP[0] + 0.5, LAMP[1] / 2, LAMP[2] - 0.4]} size={[3.2, LAMP[1], 3.2]} wind={0.16} opacity={0.12 * rain} seed={5} color="#dde9ff" />
       </>
     ) : null}
   </>

@@ -99,7 +99,8 @@ export const MAT = {
   chrome: new THREE.MeshStandardMaterial({color: '#D6D8DB', roughness: 0.18, metalness: 1}),
   // old rusty steel window (the "before")
   rust: new THREE.MeshStandardMaterial({color: '#3B2F28', roughness: 0.75, metalness: 0.5}),
-  oldGlass: new THREE.MeshPhysicalMaterial({color: '#B9C4C2', roughness: 0.25, transmission: 0.85, thickness: 0.004, ior: 1.5}),
+  // dirty old pane: see-through (additive, SwiftShader-safe) with a faint grey haze + soft reflections
+  oldGlass: new THREE.MeshPhysicalMaterial({color: '#1c2226', roughness: 0.35, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: 1.2}),
 };
 
 // ───────── building materials ─────────
